@@ -208,38 +208,37 @@ body[data-tema=klasik]{--felt:#14532d;--felt2:#0f3d21;--g1:#17592f;--g2:#0b351c;
 @keyframes winpulse{from{box-shadow:0 0 0 3px #ffd54f,0 0 10px 2px #ffb30088}to{box-shadow:0 0 0 3px #fff3b0,0 0 24px 9px #ffb300cc}}
 .statcard{display:flex;gap:8px;justify-content:space-around;text-align:center;flex-wrap:wrap}
 .stc{display:flex;flex-direction:column;gap:2px;min-width:70px}.stc b{font-size:20px}.stc small{opacity:.75;font-size:12px}
-/* Açılış ekranı: ay ışığı, dönen ışınlar, süzülen taşlar, dağıtılan ıstaka, parlayan logo */
-#splash{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
-  background-color:var(--g3);background-image:radial-gradient(ellipse at 50% 30%,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);transition:opacity .6s}
+/* Açılış ve giriş ekranı: Luna101 görseli */
+#splash{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#07102e;overflow:hidden;transition:opacity .6s}
 #splash.off{opacity:0;pointer-events:none}
-#splash .sbg{position:absolute;left:0;top:0;right:0;bottom:0;background-image:var(--pat);background-size:80px 80px;opacity:.9}
-#splash .rays{position:absolute;left:50%;top:44%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;
-  background:repeating-conic-gradient(from 0deg,#ffffff1c 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 38%);mask:radial-gradient(circle,#000 0,transparent 38%);animation:sspin 70s linear infinite}
-#splash .moonglow{position:absolute;left:50%;top:40%;width:80vmin;height:80vmin;margin:-40vmin 0 0 -40vmin;border-radius:50%;background:radial-gradient(circle,#fff4b88a 0,#ffd54f33 40%,transparent 70%);animation:sglow 4s ease-in-out infinite}
-#splash #stars i{position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px #fff9;opacity:.2;animation:stwinkle 3s ease-in-out infinite}
-#splash #ftiles b{position:absolute;bottom:-90px;display:flex;align-items:center;justify-content:center;width:1.35em;height:1.75em;border-radius:.2em;background:linear-gradient(#fffaf0,#ecd7a4);
-  box-shadow:0 4px 10px #0007;font-weight:900;font-family:ui-rounded,system-ui,sans-serif;opacity:0;animation:sfloat linear infinite}
-#splash .smain{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:20px;width:100%;padding:0 20px;box-sizing:border-box;margin-top:-6vh}
-#splash .lg{width:min(76vw,560px);height:auto;filter:drop-shadow(0 16px 26px #000a) drop-shadow(0 0 30px #ffd54f66);animation:lgin 1s cubic-bezier(.2,.9,.3,1.2) both,lgfloat 3.6s ease-in-out 1s infinite}
+.sbl{position:absolute;left:-30px;top:-30px;right:-30px;bottom:-30px;background-size:cover;background-position:center;filter:blur(22px) brightness(.55)}
+.sart{position:absolute;left:0;top:44%;width:100%;max-height:78%;transform:translateY(-50%);object-fit:contain;filter:drop-shadow(0 10px 30px #000a);animation:artin 1s ease-out both}
+@keyframes artin{from{opacity:0;transform:translateY(-47%) scale(.97)}to{opacity:1;transform:translateY(-50%)}}
+#splash .sbar{position:absolute;left:0;right:0;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 24px 0;background:linear-gradient(transparent,#000b 70%)}
 #splash .pg{width:min(70vw,500px);height:20px;border-radius:12px;background:#0007;border:2px solid #ffffff66;overflow:hidden;box-shadow:0 5px 12px #0006,inset 0 2px 4px #0008}
 #splash .pg i{display:block;height:100%;width:42%;border-radius:12px;background:repeating-linear-gradient(45deg,#ffe27a 0 12px,#f0a81c 12px 24px);background-size:34px 34px;box-shadow:0 0 14px #ffd54f;animation:pgmove 1.6s ease-in-out infinite,pgstripe .7s linear infinite}
-#splash p{margin:0;font:800 clamp(18px,3.2vw,26px)/1.3 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000a,0 0 16px #ffd54f88;text-align:center;animation:spulse 1.8s ease-in-out infinite}
-#splash small{font-size:14px;color:#fff;opacity:.9;text-align:center;text-shadow:0 1px 3px #000a}
-#splash .srack{position:absolute;z-index:2;bottom:46px;left:50%;transform:translateX(-50%);display:flex;gap:clamp(3px,.7vw,7px);padding:10px 14px;border-radius:14px;max-width:94vw;box-sizing:border-box;
-  background:linear-gradient(#e8b968,#b97b1c);box-shadow:0 10px 20px #000a,inset 0 2px 0 #ffffff77,inset 0 -3px 0 #7a4a0a}
-#splash .srack b{display:flex;align-items:center;justify-content:center;width:clamp(17px,3.7vw,40px);aspect-ratio:3/4;border-radius:.2em;background:linear-gradient(#fffaf0,#ecd7a4);box-shadow:0 3px 0 #b9a36a,0 5px 8px #0006;
-  font:900 clamp(10px,2.3vw,24px)/1 ui-rounded,system-ui,sans-serif;animation:sdeal 5s ease-out infinite;opacity:0}
-#splash .sfoot{position:absolute;z-index:2;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#fff;opacity:.75;text-shadow:0 1px 3px #000a}
-@keyframes sspin{to{transform:rotate(360deg)}}
-@keyframes sglow{50%{transform:scale(1.12);opacity:.8}}
-@keyframes stwinkle{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.5)}}
-@keyframes sfloat{0%{transform:translateY(0) rotate(-18deg);opacity:0}12%{opacity:.55}88%{opacity:.55}100%{transform:translateY(-118vh) rotate(28deg);opacity:0}}
-@keyframes lgin{from{opacity:0;transform:translateY(40px) scale(.82)}to{opacity:1;transform:none}}
-@keyframes lgfloat{50%{transform:translateY(-9px)}}
 @keyframes pgmove{0%{margin-left:-42%}100%{margin-left:100%}}
 @keyframes pgstripe{to{background-position:34px 0}}
+#splash p{margin:0;font:800 clamp(18px,3.2vw,26px)/1.3 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;color:#fff;text-shadow:0 2px 6px #000a,0 0 16px #ffd54f88;text-align:center;animation:spulse 1.8s ease-in-out infinite}
 @keyframes spulse{50%{transform:scale(1.04);opacity:.85}}
-@keyframes sdeal{0%{opacity:0;transform:translateY(-90px) rotate(-14deg)}9%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+#splash small{font-size:14px;color:#fff;opacity:.9;text-align:center;text-shadow:0 1px 3px #000a}
+#splash .sfoot{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:12px;color:#fff;opacity:.75;text-shadow:0 1px 3px #000a}
+.lgscr{position:fixed;left:0;top:0;right:0;bottom:0;z-index:5;background:#07102e;overflow:hidden}
+.lgscr .sart{top:36%;animation:none}
+.lgbot{position:absolute;left:0;right:0;bottom:7%;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 18px}
+.lgbot.form{bottom:auto;top:60%}
+.lgrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.lgb{border:0;border-radius:15px;padding:16px 26px;min-width:190px;cursor:pointer;color:#fff;font:800 20px/1 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;text-shadow:0 2px 0 #0006;
+  background:linear-gradient(#ffb84d,#e07a00);box-shadow:0 4px 0 #8a4600,0 10px 18px #0009,inset 0 2px 0 #ffffff77}
+.lgb.m{background:linear-gradient(#b05cff,#6a24c9);box-shadow:0 4px 0 #3d1380,0 10px 18px #0009,inset 0 2px 0 #ffffff66}
+.lgb.g{background:linear-gradient(#ffb84d,#e07a00)}
+.lgb:active{transform:translateY(3px)}.lgb:disabled{opacity:.5}
+.lghint{color:#fff;text-align:center;text-shadow:0 1px 3px #000;font-size:13px;max-width:460px}
+.lgpanel{width:min(440px,100%);background:#07102ee6;border:1px solid #ffffff40;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px;box-shadow:0 12px 30px #000a}
+.lgpanel p{margin:0;font-size:14px}.lgpanel .row2{display:flex;gap:8px}.lgpanel .lgb{flex:1;min-width:0;padding:13px 10px;font-size:17px}
+.musicfab{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:30;width:46px;height:46px;border:0;border-radius:50%;font-size:22px;cursor:pointer;color:#fff;background:#0009;box-shadow:0 4px 10px #0007}
+.musicfab.off,.tbtn.offm{opacity:.45}
+.menu.nomem{grid-template-columns:1fr 1fr}.menu.nomem .m1,.menu.nomem .m2,.menu.nomem .m4{grid-column:1}.menu.nomem .m3{grid-column:2;grid-row:1 / span 3}
 .mlogo{display:block;width:min(100%,250px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 6px 8px #0006)}
 /* Açma eşiği: gösterge ve yığının tam üstünde, belirgin */
 .thrbox{display:flex;flex-direction:column;gap:6px}
@@ -338,14 +337,9 @@ body[data-tema=klasik]{--felt:#14532d;--felt2:#0f3d21;--g1:#17592f;--g2:#0b351c;
 <symbol id="lunamask" viewBox="0 0 560 340"><rect x="26" y="22" width="176" height="222" rx="32" fill="#fff"/><rect x="358" y="22" width="176" height="222" rx="32" fill="#fff"/><circle cx="280" cy="128" r="108" fill="#fff"/><path d="M20 268 L62 224 Q280 196 498 224 L540 268 L498 312 Q280 284 62 312 Z" fill="#fff"/></symbol>
 <mask id="lgMaskAll"><use href="#lunamask"/></mask>
 <linearGradient id="lgShine" gradientUnits="userSpaceOnUse" x1="-160" y1="0" x2="-40" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="820 0" dur="3.6s" repeatCount="indefinite"/></linearGradient>
-</defs></svg><div id="splash"><div class="sbg"><div class="rays"></div><div class="moonglow"></div><div id="stars"></div><div id="ftiles"></div></div>
-<div class="smain"><svg class="lg" viewBox="0 0 560 340" role="img" aria-label="Luna101"><use href="#lunalogo"/><rect x="0" y="0" width="560" height="340" fill="url(#lgShine)" mask="url(#lgMaskAll)"/></svg>
-<div class="pg"><i></i></div><p>Bağlanılıyor… Lütfen bekleyiniz!</p><small id="spnote" hidden>Sunucu uyanıyor, ilk açılış 30-60 saniye sürebilir.</small></div>
-<div class="srack" id="srack"></div><div class="sfoot">© Luna Pazarlama İç ve Dış Ticaret Ltd.Şti. · <span id="spver"></span></div></div>
-<script>(function(){var R=function(a,b){return a+Math.random()*(b-a)},C=['#d4a017','#1f6fe0','#d92d3a','#222'],q=function(i){return document.getElementById(i)};
-var st=q('stars');for(var i=0;i<46;i++){var d=document.createElement('i');d.style.cssText='left:'+R(0,100)+'%;top:'+R(0,72)+'%;width:'+R(2,5)+'px;height:'+R(2,5)+'px;animation-delay:'+R(0,4)+'s;animation-duration:'+R(2,5)+'s';st.appendChild(d)}
-var ft=q('ftiles');for(i=0;i<12;i++){d=document.createElement('b');d.textContent=1+Math.floor(Math.random()*13);d.style.cssText='left:'+R(2,92)+'%;font-size:'+R(20,42)+'px;color:'+C[i%4]+';animation-duration:'+R(10,19)+'s;animation-delay:-'+R(0,16)+'s';ft.appendChild(d)}
-var sr=q('srack'),nums=[1,2,3,4,5,6,7,8,9,10,11,12,13,7];for(i=0;i<14;i++){d=document.createElement('b');d.textContent=nums[i];d.style.cssText='color:'+C[Math.floor(i/4)%4]+';animation-delay:'+(i*0.13)+'s';sr.appendChild(d)}})();</script><div id="app"></div><div id="toast"></div>
+</defs></svg><div id="splash"><div class="sbl" style="background-image:url(/assets/luna-splash.jpg)"></div><img class="sart" src="/assets/luna-splash.jpg" alt="Luna101" decoding="async">
+<div class="sbar"><div class="pg"><i></i></div><p>Bağlanılıyor… Lütfen bekleyiniz!</p><small id="spnote" hidden>Sunucu uyanıyor, ilk açılış 30-60 saniye sürebilir.</small></div>
+<div class="sfoot">© Luna Pazarlama İç ve Dış Ticaret Ltd.Şti. · <span id="spver"></span></div></div><div id="app"></div><div id="toast"></div>
 <script>
 function showErr() { document.getElementById('app').innerHTML = '<div class="card"><b>Sayfa yüklenemedi.</b><br>Dosyalar eksik olabilir (özellikle okey101.mjs). Replit\'te tüm dosyaların aynı klasörde olduğundan ve sunucunun yeniden başlatıldığından emin ol, sonra sayfayı yenile.</div>'; }
 setTimeout(() => { if (!document.getElementById('app').innerHTML.trim()) showErr(); }, 4000);
@@ -357,7 +351,7 @@ let plan = null, pairsOfFn = null; // Yardımlı: assist.mjs yüklenemezse oyun 
 import('./assist.mjs').then((m) => { plan = m.plan; pairsOfFn = m.pairsOf; }).catch(() => {});
 // Adrese ?test eklenirse her sekme ayrı oyuncu olur (tek bilgisayarda 4 kişilik deneme için).
 const store = (location.search || '').includes('test') ? sessionStorage : localStorage;
-const SURUM = 'Sürüm 3.8';
+const SURUM = 'Sürüm 3.9';
 // Telif koruması: oyun yalnızca resmî adreslerde çalışır; kopyalanıp başka sitede açılırsa uyarı gösterir (ve sunucu da bağlantıyı reddeder).
 const IZINLI = ['luna101.com.tr', 'www.luna101.com.tr', 'okey101new.onrender.com', 'okey101new-iiz3.onrender.com', 'localhost', '127.0.0.1'];
 if (location.protocol !== 'file:' && !IZINLI.includes(location.hostname) && !location.hostname.endsWith('.onrender.com') && !/^\d{1,3}(\.\d{1,3}){3}$/.test(location.hostname)) {
@@ -431,9 +425,13 @@ function on(m) {
   else if (m.t === 'sig') onSig(m);
   else if (m.t === 'callLeft') dropPeer(m.id);
   else if (m.t === 'timeout') toast(`${S.lobby?.names[m.seat] ?? 'Oyuncu'} süreyi aştı, taş otomatik atıldı.`);
-  else if (m.t === 'otp') { S.reg = m.ok ? { step: 'code', phone: S.regPhone, masked: m.phone, test: m.test } : null; S.regErr = m.ok ? '' : m.error; if (!m.ok) toast(m.error); render(); }
-  else if (m.t === 'otp_error') { toast(m.error); if (/Önce kod|süresi|Çok fazla/.test(m.error)) S.reg = null; render(); }
-  else if (m.t === 'member') { S.member = m.member; S.reg = null; if (m.token) store.mtoken = m.token; if (m.member) { store.name = m.member.name; toast('Hoş geldin ' + m.member.name + '!'); } else store.removeItem('mtoken'); render(); }
+  else if (m.t === 'otp') {
+    if (m.kind === 'email') { S.lg = m.ok ? { step: 'code', masked: m.email, test: m.test } : { step: 'email' }; S.lgErr = m.ok ? '' : m.error; }
+    else { S.reg = m.ok ? { step: 'code', phone: S.regPhone, masked: m.phone, test: m.test } : null; S.regErr = m.ok ? '' : m.error; }
+    if (!m.ok) toast(m.error); render();
+  }
+  else if (m.t === 'otp_error') { toast(m.error); S.lgErr = m.error; if (/Önce kod|süresi|Çok fazla/.test(m.error)) { S.reg = null; S.lg = { step: 'email' }; } render(); }
+  else if (m.t === 'member') { S.member = m.member; S.reg = null; S.lg = null; S.lgErr = ''; if (m.token) store.mtoken = m.token; if (m.member) { store.name = m.member.name; toast('Hoş geldin ' + m.member.name + '!'); } else store.removeItem('mtoken'); render(); }
   else if (m.t === 'error') { toast(m.error); S.pendingSlot = null; if (/Hatalı/.test(m.error)) { S.staged = []; S.sel.clear(); } }
   render();
 }
@@ -453,9 +451,11 @@ async function pollStats() {
 }
 // Üyelik kartı: yeni kayıt / giriş (telefona gelen kodla doğrulama)
 function memberCard() {
-  const M = S.member, R = S.reg || {}, off = S.stats?.members === 'off', open = innerWidth > 760 || R.step === 'code' ? ' open' : '';
+  const M = S.member, R = S.reg || {}, off = S.stats?.members === 'off';
+  if (!M && off) return '';                                   // SMS servisi yoksa telefonla kayıt kartı gösterilmez
+  const open = innerWidth > 760 || R.step === 'code' ? ' open' : '';
   let body;
-  if (M) body = `<div class="mem"><b>✅ ${esc(M.name)} ${esc(M.surname)}</b><small>${esc(M.phone)}<br>${esc(M.email)}</small></div><button class="btn alt" data-act="logout" style="width:100%">Üyelikten çık</button>`;
+  if (M) body = `<div class="mem"><b>✅ ${esc(M.name)} ${esc(M.surname)}</b><small>${M.phone ? esc(M.phone) + '<br>' : ''}${esc(M.email)}</small></div><button class="btn alt" data-act="logout" style="width:100%">Üyelikten çık</button>`;
   else if (R.step === 'code') body = `<small>${esc(R.masked || '')} numarasına 6 haneli kod gönderildi (5 dk geçerli).</small>${R.test ? `<div class="testcode">Test kodu: <b>${esc(R.test)}</b></div>` : ''}<input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod"><div class="row2"><button class="btn" data-act="verify">Doğrula</button><button class="btn alt" data-act="regback">Geri</button></div>`;
   else {
     const mode = S.regMode || 'register';
@@ -485,11 +485,20 @@ function rack(hand) {
 }
 
 const views = {
+  login: () => {
+    const G = S.lg || {}, off = S.stats && !S.stats.emailLogin;
+    let panel;
+    if (G.step === 'code') panel = `<div class="lgbot form"><div class="lgpanel"><p>${esc(G.masked || '')} adresine 6 haneli kod gönderildi (5 dk geçerli).</p>${G.test ? `<div class="testcode">Test kodu: <b>${esc(G.test)}</b></div>` : ''}<input id="lo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6 haneli kod">${S.lgErr ? `<div class="regerr">${esc(S.lgErr)}</div>` : ''}<div class="row2"><button class="lgb m" data-act="lgverify">Doğrula</button><button class="lgb g" data-act="lgback">Geri</button></div></div></div>`;
+    else if (G.step === 'email') panel = `<div class="lgbot form"><div class="lgpanel"><input id="le" type="email" placeholder="E-posta adresin" maxlength="120" autocomplete="email"><input id="ln" placeholder="Oyunda görünecek adın (isteğe bağlı)" maxlength="20" autocomplete="nickname">${off ? '<div class="regerr">E-posta girişi şimdilik kapalı: doğrulama servisi bağlı değil.</div>' : ''}${S.lgErr ? `<div class="regerr">${esc(S.lgErr)}</div>` : ''}<div class="row2"><button class="lgb m" data-act="lgsend" ${off || G.busy ? 'disabled' : ''}>${G.busy ? 'Gönderiliyor…' : 'Kod gönder'}</button><button class="lgb g" data-act="lgback">Geri</button></div></div></div>`;
+    else panel = `<div class="lgbot"><div class="lgrow"><button class="lgb g" data-act="guest">Misafir girişi</button><button class="lgb m" data-act="lgemail">✉ E-posta ile bağlan</button></div><small class="lghint">E-postayla bağlanırsan hesabın kaydolur, her cihazdan aynı adla oynarsın.</small></div>`;
+    return `<div class="lgscr"><div class="sbl" style="background-image:url(/assets/luna-splash.jpg)"></div><img class="sart" src="/assets/luna-splash.jpg" alt="Luna101">${panel}</div><button class="musicfab${store.music === '0' ? ' off' : ''}" data-act="music">🎵</button>`;
+  },
   menu: () => {
     const invite = (new URLSearchParams(location.search).get('oda') || '').toUpperCase().slice(0, 6);
     const opts = (n, f) => Array.from({ length: n }, (_, i) => `<option value="${i + 1}">${f(i + 1)}</option>`).join('');
-    return `<div class="menu">${memberCard()}<div class="card m1"><svg class="mlogo" viewBox="0 0 560 340" role="img" aria-label="Luna101"><use href="#lunalogo"/></svg><small>Adın (masada böyle görünürsün)</small>
-    <input id="name" placeholder="Adını yaz" maxlength="20" autocomplete="nickname" value="${esc(store.name)}"${S.member ? ' readonly' : ''}></div>
+    const mc = memberCard();
+    return `<div class="menu${mc ? '' : ' nomem'}">${mc}<button class="musicfab${store.music === '0' ? ' off' : ''}" data-act="music">🎵</button><div class="card m1"><svg class="mlogo" viewBox="0 0 560 340" role="img" aria-label="Luna101"><use href="#lunalogo"/></svg><small>Adın (masada böyle görünürsün)</small>
+    <input id="name" placeholder="Adını yaz" maxlength="20" autocomplete="nickname" value="${esc(store.name)}"${S.member ? ' readonly' : ''}>${S.member ? '' : '<button class="btn alt" data-act="relogin" style="width:100%;margin-top:4px">Giriş yap / üye ol</button>'}</div>
     <div class="card statcard m2" id="stats">${statsHtml()}</div>
     <div class="card m4"><h3>Odaya katıl</h3><input id="code" placeholder="Oda kodu" maxlength="6" value="${esc(invite)}"><button class="btn alt" data-act="join" style="width:100%">Katıl</button></div>
     <div class="card m3"><h3>Oda kur</h3>
@@ -642,7 +651,7 @@ const views = {
     return `<div id="stage" class="stage ${cmp ? 'cmp' : ''}">
       ${bx(P.info, `<small>Oda ${L.code} · ${gt(L)} · ${SURUM} · © Luna Pazarlama${L.practice ? ' · antrenman (jetonsuz)' : S.balance != null ? ` · 💰 ${fmt(S.balance)} · masa ${fmt(L.stake)}` : ''}</small>`)}
       ${bx(P.chat, '<input id="ci" class="chin" placeholder="Mesaj yaz" maxlength="300" style="flex:1"><button class="tbtn txt" data-act="chat">Gönder</button>', 'flex')}
-      ${bx(P.btns, `${S.call ? '<button class="tbtn on" data-act="mic">🎤</button><button class="tbtn" data-act="endcall">✖</button>' : ''}<button class="tbtn ${S.call && camOn ? 'on' : ''}" data-act="mycam" data-uid="${L.seats[me]}">📷</button>${L.bots?.some(Boolean) ? '<button class="tbtn txt" data-act="invite">📨 Davet</button>' : ''}<button class="tbtn" data-act="tema">🎨</button><button class="tbtn" data-act="full">⛶</button><button class="tbtn" data-act="mute">${store.mute === '1' ? '🔇' : '🔊'}</button>${G.over ? '' : '<button class="tbtn txt" data-act="quit">Çık</button>'}`, S.call ? 'tbar many' : 'tbar')}
+      ${bx(P.btns, `${S.call ? '<button class="tbtn on" data-act="mic">🎤</button><button class="tbtn" data-act="endcall">✖</button>' : ''}<button class="tbtn ${S.call && camOn ? 'on' : ''}" data-act="mycam" data-uid="${L.seats[me]}">📷</button>${L.bots?.some(Boolean) ? '<button class="tbtn txt" data-act="invite">📨 Davet</button>' : ''}${S.call ? '' : `<button class="tbtn${store.music === '0' ? ' offm' : ''}" data-act="music">🎵</button>`}<button class="tbtn" data-act="tema">🎨</button><button class="tbtn" data-act="full">⛶</button><button class="tbtn" data-act="mute">${store.mute === '1' ? '🔇' : '🔊'}</button>${G.over ? '' : '<button class="tbtn txt" data-act="quit">Çık</button>'}`, S.call ? 'tbar many' : 'tbar')}
       ${plate(rel(3), P.left, 'left')}${plate(rel(1), P.right, 'right')}${plate(rel(2), P.top, 'top')}
       ${pile(rel(2), P.tl, 'tl')}${pile(rel(1), P.tr, 'tr')}${pile(rel(3), P.bl, 'bl')}${pile(me, P.br, 'br')}
       ${camIcon(rel(3), P.ci.left)}${camIcon(rel(1), P.ci.right)}${camIcon(rel(2), P.ci.top)}
@@ -703,6 +712,39 @@ function overHtml(G, L) {
 // Taş sesi (dosyasız, WebAudio). İlk dokunuşta ses açılır; üst çubuktaki 🔊 ile kapatılır.
 let ac;
 function unlockAudio() { try { ac ??= new (globalThis.AudioContext || globalThis.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch {} }
+// Özgün üretilen müzik (telif sorunu yok): hafif "lounge" döngüsü: bas, pad, pırıltılı arpej, fırça sesi. İlk dokunuşta başlar.
+let mu = null;
+function musicStart() {
+  if (mu || store.music === '0') return;
+  unlockAudio(); if (!ac) return;
+  const master = ac.createGain(); master.gain.value = 0.0001; master.connect(ac.destination);
+  const bpm = 92, beat = 60 / bpm, chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];   // La min, Fa, Do, Sol
+  const hz = (n) => 440 * 2 ** ((n - 69) / 12);
+  const nb = ac.createBuffer(1, Math.floor(ac.sampleRate * 0.04), ac.sampleRate), nd = nb.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nd.length) ** 3;
+  const note = (f, t, dur, type, vol) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05); };
+  const hat = (t) => { const src = ac.createBufferSource(), hp = ac.createBiquadFilter(), g = ac.createGain(); src.buffer = nb; hp.type = 'highpass'; hp.frequency.value = 6500; g.gain.value = 0.1; src.connect(hp); hp.connect(g); g.connect(master); src.start(t); };
+  let step = 0, next = ac.currentTime + 0.15;
+  const tick = () => {
+    while (next < ac.currentTime + 0.35) {
+      const ch = chords[Math.floor(step / 8) % 4], s = step % 8;
+      if (s === 0) { note(hz(ch[0] - 24), next, beat * 3.6, 'sine', 0.55); ch.forEach((n) => note(hz(n), next, beat * 3.8, 'triangle', 0.1)); }
+      if (s === 4) note(hz(ch[0] - 24 + 7), next, beat * 1.8, 'sine', 0.38);
+      note(hz(ch[s % 3] + 12 + (s % 2 ? 12 : 0)), next, beat * 0.9, 'sine', 0.15);
+      if (s % 2 === 1) hat(next);
+      next += beat / 2; step++;
+    }
+  };
+  const vol = () => (store.mute === '1' ? 0.0001 : document.body.classList.contains('inGame') ? 0.06 : 0.16);   // oyunda daha kısık
+  mu = { master, timer: setInterval(() => { tick(); master.gain.setTargetAtTime(vol(), ac.currentTime, 0.4); }, 120) };
+  tick();
+}
+function musicStop() {
+  if (!mu) return;
+  const m = mu; mu = null; clearInterval(m.timer);
+  try { m.master.gain.setTargetAtTime(0.0001, ac.currentTime, 0.2); } catch {}
+  setTimeout(() => m.master.disconnect(), 1200);
+}
 function heartbeat() {   // son 7 saniyede kalp atışı: alçak "lub-dub"
   if (store.mute === '1') return;
   try {
@@ -792,10 +834,11 @@ function render() {
   document.body?.classList.toggle('inGame', inGame);
   if (inGame) fit();
   const ci = $('#ci'), v = ci?.value, foc = ci && document.activeElement === ci;
-  const keep = ['#name', '#code', '#kind', '#mode', '#rounds', '#sec', '#bots', '#rn', '#rs', '#rp', '#re', '#otp'].map((q) => [q, $(q)?.value]), katV = $('#kat')?.checked, rcV = $('#rc')?.checked;   // yeniden çizimde yazılanlar kaybolmasın
+  const keep = ['#name', '#code', '#kind', '#mode', '#rounds', '#sec', '#bots', '#rn', '#rs', '#rp', '#re', '#otp', '#le', '#ln', '#lo'].map((q) => [q, $(q)?.value]), katV = $('#kat')?.checked, rcV = $('#rc')?.checked;   // yeniden çizimde yazılanlar kaybolmasın
   const inRoom = S.lobby;
   let h = S.off ? '<div class="card">Bağlantı koptu, yeniden bağlanılıyor…</div>' : S.waking && !S.me ? '<div class="card">Sunucu uyanıyor… ilk açılışta 30-60 saniye sürebilir, lütfen bekle.</div>' : '';
-  h += !S.me || !inRoom ? views.menu() : S.game ? views.table() : views.room(S.lobby);
+  const needLogin = !inRoom && !S.member && store.guest !== '1' && !store.mtoken && !new URLSearchParams(location.search).get('oda');   // misafir ya da davetle gelen oyuncu giriş ekranını atlar
+  h += needLogin ? views.login() : !S.me || !inRoom ? views.menu() : S.game ? views.table() : views.room(S.lobby);
   if (inGame && typeof innerWidth !== 'undefined' && innerHeight > innerWidth * 1.15) h += '<div class="rot">↻ Daha büyük görmek için telefonu yan çevir</div>';
   $('#app').innerHTML = h;
   S.fresh = {};
@@ -991,6 +1034,19 @@ const A = {
   },
   stage() { if (S.sel.size) { S.staged.push([...S.sel]); S.sel.clear(); } else toast('Önce taşları seç.'); },
   unstage() { S.staged = []; },
+  guest() { store.guest = '1'; },
+  relogin() { store.removeItem('guest'); },
+  lgemail() { S.lg = { step: 'email' }; S.lgErr = ''; },
+  lgback() { S.lg = null; S.lgErr = ''; },
+  lgsend() {
+    const email = ($('#le')?.value || '').trim(), name = ($('#ln')?.value || '').trim();
+    if (!email) return toast('E-posta adresini yaz.');
+    const go = () => { S.lgEmail = email; S.lg = { step: 'email', busy: true }; S.lgErr = ''; send({ t: 'emaillogin', email, name }); render(); };
+    if (!S.me) { S.pending = go; if (!ws || ws.readyState > 1) connect(); toast('Bağlanılıyor…'); return; }
+    go();
+  },
+  lgverify() { const c = ($('#lo')?.value || '').trim(); if (!/^\d{6}$/.test(c)) return toast('6 haneli kodu yaz.'); send({ t: 'verify', email: S.lgEmail, code: c }); },
+  music() { if (store.music === '0') { store.music = '1'; musicStart(); } else { store.music = '0'; musicStop(); } },
   regmode(d) { S.regMode = d.m; },
   regback() { S.reg = null; },
   sendcode() {
@@ -1318,7 +1374,8 @@ setInterval(() => {
 }, 250);
 
 document.body.dataset.tema = store.tema || 'zumrut';
-pollStats(); setInterval(pollStats, 20000);   // menüdeki canlı oyuncu sayıları
+pollStats(); setInterval(pollStats, 20000);
+addEventListener('pointerdown', () => musicStart(), { once: true });   // tarayıcılar sesi ilk dokunuştan sonra açar   // menüdeki canlı oyuncu sayıları
 // Açılış ekranı: logo + bekleme çubuğu; sunucuya bağlanınca (ya da bağlanılacak bir şey yoksa) kapanır
 const splashT0 = performance.now();
 const spv = $('#spver'); if (spv) spv.textContent = SURUM;

@@ -64,3 +64,28 @@ const bad = createMembers({ now: () => t, sender: { send: async () => { throw ne
 assert.match((await bad.begin(form)).error, /SMS gönderilemedi/);
 fs.rmSync(file, { force: true });
 console.log('Üyelik (kayıt, SMS kodu, giriş, sınırlar) testleri geçti');
+
+// E-posta ile bağlan: kod e-postaya gider; kayıtlı değilse üyelik açılır, kayıtlıysa giriş yapılır
+{
+  let tt = 5000000; const mails = [];
+  const mailer = { send: async (to, subject, text) => mails.push([to, text]) };
+  const me = createMembers({ now: () => tt, mailer });
+  assert.match((await me.begin({ kind: 'email', email: 'yanlis' })).error, /e-posta/);
+  let r = await me.begin({ kind: 'email', email: 'Yeni@Site.com', name: 'Özer', ip: 'e1' });
+  assert.ok(r.ok && r.test === undefined); assert.equal(r.email, 'y***@site.com');
+  let c = mails.at(-1)[1].match(/\d{6}/)[0];
+  assert.equal(mails.at(-1)[0], 'yeni@site.com');
+  assert.equal(me.verify({ email: 'yeni@site.com', code: c === '000000' ? '111111' : '000000' }).ok, false);
+  let v = me.verify({ email: 'YENI@site.com', code: c }); assert.ok(v.ok && v.member.name === 'Özer' && v.member.phone === null && v.member.email === 'yeni@site.com');
+  assert.equal(me.count(), 1);
+  r = await me.begin({ kind: 'email', email: 'yeni@site.com', ip: 'e2' }); c = mails.at(-1)[1].match(/\d{6}/)[0];   // ikinci kez: giriş, yeni üyelik açılmaz
+  v = me.verify({ email: 'yeni@site.com', code: c }); assert.ok(v.ok); assert.equal(me.count(), 1); assert.equal(me.byToken(v.token).name, 'Özer');
+  // servis yok + test modu kapalı: kapalı; test modunda kod yanıtta
+  assert.match((await createMembers({}).begin({ kind: 'email', email: 'a@b.co' })).error, /servisi/);
+  r = await createMembers({ testMode: true }).begin({ kind: 'email', email: 'a@b.co' }); assert.ok(/^\d{6}$/.test(r.test));
+  // gönderim hatası kayıt bırakmaz; sınır: saatte 3 kod
+  assert.match((await createMembers({ mailer: { send: async () => { throw new Error('x'); } } }).begin({ kind: 'email', email: 'a@b.co' })).error, /gönderilemedi/);
+  for (let i = 0; i < 3; i++) assert.ok((await me.begin({ kind: 'email', email: 'limit@site.com', ip: 'l' + i })).ok);
+  assert.match((await me.begin({ kind: 'email', email: 'limit@site.com', ip: 'lx' })).error, /Çok fazla kod/);
+  console.log('Üyelik (e-posta ile bağlan) testleri geçti');
+}

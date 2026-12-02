@@ -94,14 +94,15 @@ export function createHub({ rooms = createRoomManager(), now = Date.now, stats =
       }
 
       // Üyelik: kod iste (kayıt / giriş), kodu doğrula, çıkış
-      if (m.t === 'register' || m.t === 'login') {
-        memberStore.begin({ kind: m.t, name: m.name, surname: m.surname, phone: m.phone, email: m.email, consent: m.consent === true, ip })
-          .then((r) => send(JSON.stringify({ t: 'otp', kind: m.t, ...r })))
+      if (m.t === 'register' || m.t === 'login' || m.t === 'emaillogin') {
+        const kind = m.t === 'emaillogin' ? 'email' : m.t;
+        memberStore.begin({ kind, name: m.name, surname: m.surname, phone: m.phone, email: m.email, consent: m.consent === true, ip })
+          .then((r) => send(JSON.stringify({ t: 'otp', kind, ...r })))
           .catch(() => err('Üyelik işlemi şu an yapılamıyor.'));
         return;
       }
       if (m.t === 'verify') {
-        const r = memberStore.verify({ phone: m.phone, code: m.code });
+        const r = memberStore.verify({ phone: m.phone, email: m.email, code: m.code });
         if (!r.ok) return send(JSON.stringify({ t: 'otp_error', error: r.error }));
         user.member = r.member; user.name = r.member.name;
         send(JSON.stringify({ t: 'member', member: r.member, token: r.token }));
@@ -193,7 +194,7 @@ export function createHub({ rooms = createRoomManager(), now = Date.now, stats =
     const playingNow = online.filter((u) => u.room && rooms.playing(u.room)).length;
     stats.sample(online.length);
     const live = rooms.liveStats();
-    return stats.snapshot({ online: online.length, playing: playingNow, tables: live.tables, playingTables: live.playingTables, members: memberStore.mode() });
+    return stats.snapshot({ online: online.length, playing: playingNow, tables: live.tables, playingTables: live.playingTables, members: memberStore.mode(), emailLogin: memberStore.channels().email || memberStore.channels().test });
   }
 
   return { connect, rooms, tick, statsSnapshot, stats };

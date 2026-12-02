@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { WebSocketServer } from 'ws';
 import { createHub } from './hub.mjs';
 import { createStats } from './stats.mjs';
-import { createMembers, createSender } from './members.mjs';
+import { createMembers, createSender, createMailer } from './members.mjs';
 import { createRtc } from './rtc.mjs';
 import { createRoomManager } from './rooms.mjs';
 import { createWallet } from './wallet.mjs';
@@ -26,7 +26,7 @@ if (process.env.TURN_URL) iceServers.push({ urls: process.env.TURN_URL, username
 // Günlük istatistikler: STATS_FILE verilirse (örn. /opt/luna101/data/stats.json) yeniden başlatmada kaybolmaz
 const stats = createStats({ file: process.env.STATS_FILE || null });
 // Üyelik: MEMBERS_FILE (varsayılan data/members.json), SMS için NETGSM_USERCODE / NETGSM_PASSWORD / NETGSM_HEADER; OTP_TEST=1 ise kod ekranda gösterilir (yalnızca deneme için)
-const memberStore = createMembers({ file: process.env.MEMBERS_FILE || 'data/members.json', sender: createSender(), testMode: process.env.OTP_TEST === '1' });
+const memberStore = createMembers({ file: process.env.MEMBERS_FILE || 'data/members.json', sender: createSender(), mailer: createMailer(), testMode: process.env.OTP_TEST === '1' });
 const hub = createHub({ memberStore, rooms: createRoomManager({ wallet: process.env.JETONLU === '1' ? createWallet() : null, onGame: () => stats.gameStarted(), randomStart: true }), stats, rtc, iceServers });
 // Arayüz dosyaları (istemci okey101.mjs'yi önizleme doğrulaması için kullanır)
 const FILES = {
@@ -34,6 +34,7 @@ const FILES = {
   '/okey101.mjs': ['okey101.mjs', 'text/javascript; charset=utf-8'],
   '/assist.mjs': ['assist.mjs', 'text/javascript; charset=utf-8'],
   '/okeyrules.mjs': ['okeyrules.mjs', 'text/javascript; charset=utf-8'],
+  '/assets/luna-splash.jpg': ['assets/luna-splash.jpg', 'image/jpeg', 'public, max-age=86400'],
   '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
   '/icon-512.png': ['icon-512.png', 'image/png'],
@@ -45,7 +46,7 @@ const server = http.createServer(async (req, res) => {
   if (!f) { res.writeHead(404); return res.end('Bulunamadı'); }
   try {
     const body = await readFile(new URL(f[0], import.meta.url));
-    res.writeHead(200, { 'content-type': f[1], 'cache-control': 'no-cache' });   // her açılışta yeni sürümü kontrol et
+    res.writeHead(200, { 'content-type': f[1], 'cache-control': f[2] ?? 'no-cache' });   // kod dosyaları her açılışta yeni sürüm için kontrol edilir; görsel bir gün önbellekte kalır
     res.end(body);
   } catch { res.writeHead(500); res.end('Dosya okunamadı'); }
 });
