@@ -34,7 +34,7 @@ const FILES = {
   '/okey101.mjs': ['okey101.mjs', 'text/javascript; charset=utf-8'],
   '/assist.mjs': ['assist.mjs', 'text/javascript; charset=utf-8'],
   '/okeyrules.mjs': ['okeyrules.mjs', 'text/javascript; charset=utf-8'],
-  '/assets/luna-splash.jpg': ['assets/luna-splash.jpg', 'image/jpeg', 'public, max-age=86400'],
+  '/luna-splash.jpg': [['luna-splash.jpg', 'assets/luna-splash.jpg'], 'image/jpeg', 'public, max-age=86400'],
   '/manifest.webmanifest': ['manifest.webmanifest', 'application/manifest+json; charset=utf-8'],
   '/icon-192.png': ['icon-192.png', 'image/png'],
   '/icon-512.png': ['icon-512.png', 'image/png'],
@@ -44,11 +44,11 @@ const server = http.createServer(async (req, res) => {
   if (req.url.split('?')[0] === '/stats') { res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' }); return res.end(JSON.stringify(hub.statsSnapshot())); }
   const f = FILES[req.url.split('?')[0]];
   if (!f) { res.writeHead(404); return res.end('Bulunamadı'); }
-  try {
-    const body = await readFile(new URL(f[0], import.meta.url));
-    res.writeHead(200, { 'content-type': f[1], 'cache-control': f[2] ?? 'no-cache' });   // kod dosyaları her açılışta yeni sürüm için kontrol edilir; görsel bir gün önbellekte kalır
-    res.end(body);
-  } catch { res.writeHead(500); res.end('Dosya okunamadı'); }
+  let body = null;
+  for (const name of Array.isArray(f[0]) ? f[0] : [f[0]]) { try { body = await readFile(new URL(name, import.meta.url)); break; } catch { /* sıradaki yolu dene */ } }
+  if (!body) { res.writeHead(404); return res.end('Dosya bulunamadı'); }
+  res.writeHead(200, { 'content-type': f[1], 'cache-control': f[2] ?? 'no-cache' });   // kod dosyaları her açılışta yeni sürüm için kontrol edilir; görsel bir gün önbellekte kalır
+  res.end(body);
 });
 const wss = new WebSocketServer({ server, maxPayload: 20000 });
 
